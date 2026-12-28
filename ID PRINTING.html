@@ -1,226 +1,748 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html>
 <head>
+<base target="_top">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The Palm Academy | ID Card A4 Printer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Palm Academy - Admin</title>
 <style>
-:root{--green:#104b36;--gold:#d7b64b;--ink:#17372d;--muted:#64756e;--line:#dce6e1;--bg:#f3f6f4}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,Helvetica,sans-serif;color:#1b2d26}
-header{background:linear-gradient(120deg,#0c3d2c,#176044);color:#fff;padding:24px max(20px,calc((100% - 1100px)/2));border-bottom:4px solid var(--gold)}
-header .brand{font-size:12px;letter-spacing:2px;color:#e9d68b;font-weight:bold}header h1{font-size:25px;margin:8px 0 5px}header p{margin:0;color:#d9e8df;font-size:14px}
-main{max-width:1100px;margin:24px auto;padding:0 18px 50px;display:grid;grid-template-columns:340px 1fr;gap:20px}
-.panel,.preview{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:0 5px 18px #17372d0a}
-h2{font-size:17px;margin:0 0 15px;color:var(--ink)}.field{margin:15px 0}.field label{display:block;font-size:13px;font-weight:bold;margin-bottom:7px;color:#365349}
-input[type=file],select{width:100%;padding:11px;border:1px solid #cbd9d2;border-radius:8px;background:#fff;color:#233c32}
-input[type=checkbox]{accent-color:var(--green);width:16px;height:16px;vertical-align:middle}
-.line-controls{display:grid;grid-template-columns:1fr 1fr;gap:10px}.line-controls .field{margin:8px 0}
-.gap-line{position:absolute;background:#222;z-index:5;pointer-events:none}
-.gap-line.thin{height:.18mm;width:.18mm}.gap-line.thick{height:.55mm;width:.55mm}
-.preview-line{position:absolute;background:#333;z-index:3;pointer-events:none}
-.preview-line.thin{height:1px;width:1px}.preview-line.thick{height:3px;width:3px}
-.help{font-size:12px;color:var(--muted);line-height:1.5}.btn{width:100%;border:0;border-radius:9px;padding:13px 15px;font-weight:bold;cursor:pointer;margin-top:10px}
-.primary{background:var(--green);color:white}.secondary{background:#eaf2ed;color:var(--green);border:1px solid #c9dbd0}.btn:disabled{opacity:.45;cursor:not-allowed}
-.status{font-size:13px;line-height:1.5;background:#f4f8f5;border:1px solid var(--line);padding:11px;border-radius:8px;margin-top:14px;min-height:42px}
-.preview-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.count{font-size:12px;color:var(--muted)}
-.sheet-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:15px}
-.sheet{border:1px solid #d5dfd9;background:#f8faf9;border-radius:10px;padding:12px}
-.sheet h3{font-size:13px;margin:0 0 8px;color:var(--green)}
-.paper{position:relative;background:white;aspect-ratio:210/297;border:1px solid #d7ddd9;padding:7%;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,1fr);gap:2.2%;box-shadow:0 2px 8px #0000000b}
-.paper .slot{border:1px dashed #a4b5ac;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#fff}
-.paper img{width:100%;height:100%;object-fit:fill}
-.empty{font-size:11px;color:#9aa8a1;text-align:center;padding:8px}
-.note{font-size:12px;color:var(--muted);margin-top:12px;line-height:1.5}
-@media(max-width:800px){main{grid-template-columns:1fr}.sheet-grid{grid-template-columns:1fr 1fr}}
-@media(max-width:480px){.sheet-grid{grid-template-columns:1fr}}
-@page{size:A4 portrait;margin:0}
-@media print{
- body{background:#fff;margin:0}
- header,main{display:none!important}
- #printArea{display:block!important}
- .print-sheet{width:210mm;height:297mm;page-break-after:always;break-after:page;position:relative;display:grid;grid-template-columns:85.6mm 85.6mm;grid-template-rows:53.98mm 53.98mm 53.98mm 53.98mm;column-gap:4mm;row-gap:4mm;align-content:center;justify-content:center;padding:0;margin:0}
- .print-slot{width:85.6mm;height:53.98mm;position:relative;display:flex;align-items:center;justify-content:center}
- .print-slot img{width:100%;height:100%;object-fit:fill;display:block}
- .gap-line.horizontal{height:var(--line-thickness);width:var(--line-width);left:var(--line-left);top:var(--line-top)}
- .gap-line.vertical{width:var(--line-thickness);height:var(--line-height);left:var(--line-left);top:var(--line-top)}
- .cut{position:absolute;inset:-.6mm;border:.18mm dashed #777;pointer-events:none}
- .print-sheet:last-child{page-break-after:auto;break-after:auto}
-}
-#printArea{display:none}
-@media screen{#printArea{display:none}}
+  :root{--green:#14532d;--gold:#d4a017;--blue:#1e40af;--red:#b91c1c;--ink:#1a2238;--line:#d8dee6;--bg:#f1f4f2}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:15px}
+  header{background:var(--green);color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:4px solid var(--gold)}
+  header h1{margin:0;font-size:18px} header small{opacity:.85;display:block;font-size:12px}
+  nav{display:flex;gap:4px;overflow-x:auto;background:#fff;padding:8px 10px;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+  nav button{border:0;background:none;padding:9px 14px;border-radius:8px;font-size:14px;font-weight:700;color:#475569;cursor:pointer;white-space:nowrap}
+  nav button.on{background:var(--green);color:#fff}
+  main{max-width:1100px;margin:0 auto;padding:14px}
+  section{display:none} section.on{display:block}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:14px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;text-align:center}
+  .card b{display:block;font-size:24px;color:var(--green)} .card span{font-size:12px;color:#64748b}
+  .box{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:14px;overflow-x:auto}
+  h2{margin:0 0 10px;font-size:16px;color:var(--green)}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{padding:7px 8px;border-bottom:1px solid #e8edf2;text-align:left;vertical-align:top}
+  th{font-size:12px;color:#64748b;text-transform:uppercase;letter-spacing:.3px;white-space:nowrap}
+  tr.click{cursor:pointer} tr.click:hover{background:#f6faf7}
+  button.b{border:0;border-radius:8px;padding:9px 14px;font-weight:700;font-size:14px;cursor:pointer;color:#fff;background:var(--blue)}
+  button.b.g{background:var(--green)} button.b.r{background:var(--red)} button.b.l{background:#e8edf2;color:var(--ink)}
+  button.b.s{padding:5px 9px;font-size:12px}
+  button:disabled{opacity:.5;cursor:default}
+  .chip{display:inline-block;padding:2px 9px;border-radius:99px;font-size:12px;font-weight:700}
+  .ok{background:#dcfce7;color:#166534} .part{background:#fef3c7;color:#92400e} .no{background:#fee2e2;color:#991b1b}
+  .error{background:#fee2e2;color:#991b1b} .warn{background:#fef3c7;color:#92400e} .info{background:#e0f2fe;color:#075985}
+  input,select{padding:9px 10px;border:1px solid #c7d0da;border-radius:8px;font-size:14px;max-width:100%}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+  #banner{display:none;margin:12px auto 0;max-width:1100px;padding:10px 14px;border-radius:8px;font-weight:700}
+  #banner.error{display:block} #banner.ok{display:block} #banner.warn{display:block}
+  #busy{display:none;position:fixed;inset:0;background:rgba(255,255,255,.7);z-index:50;align-items:center;justify-content:center;font-weight:700;color:var(--green);font-size:17px}
+  #busy.on{display:flex}
+  #modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:40;padding:16px;overflow:auto}
+  #modal.on{display:block}
+  #mbox{background:#fff;max-width:640px;margin:20px auto;border-radius:12px;padding:16px}
+  .kv{display:grid;grid-template-columns:130px 1fr;gap:4px 10px;margin-bottom:10px;font-size:14px} .kv div:nth-child(odd){color:#64748b}
+  .muted{color:#64748b;font-size:13px}
+  #slips{display:none}
+  .slip{border:1.5px dashed #94a3b8;border-radius:8px;padding:10px 12px;break-inside:avoid;font-size:13px;line-height:1.5}
+  .slip h4{margin:0 0 4px;color:var(--green);font-size:14px}
+  @media print{
+    body{background:#fff} header,nav,main,#banner,#busy,#modal{display:none!important}
+    #slips{display:grid!important;grid-template-columns:1fr 1fr;gap:8px;padding:0}
+  }
+</style>
+<style>
+  #busy{background:rgba(15,35,25,.45);backdrop-filter:blur(2px)}
+  #busyText{display:flex;flex-direction:column;align-items:center;gap:16px;background:#fff;
+    min-width:240px;max-width:85vw;padding:28px 32px;border-radius:14px;border-top:4px solid #d4a017;
+    box-shadow:0 12px 35px rgba(0,0,0,.25);color:#14532d;font-size:15px;font-weight:700;text-align:center}
+  #busyText::before{content:"";width:46px;height:46px;border-radius:50%;
+    border:5px solid #e3ebe6;border-top-color:#14532d;border-right-color:#d4a017;
+    animation:spin .9s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
 </style>
 </head>
 <body>
-<header><div class="brand">THE PALM ACADEMY</div><h1>Staff ID Card Printing Studio</h1><p>Prepare front and back identity cards for accurate A4 printing and cutting.</p></header>
+<header>
+  <div><h1>The Palm Academy &mdash; Results Admin</h1><small id="who">Loading...</small></div>
+  <button class="b l" id="reload">&#8635; Reload</button>
+</header>
+<nav id="tabs">
+  <button data-tab="overview" class="on">Overview</button>
+  <button data-tab="check">Check data</button>
+  <button data-tab="students">Students</button>
+  <button data-tab="codes">Access codes</button>
+  <button data-tab="photos">Photos</button>
+  <button data-tab="cleanup">Clean-up</button>
+</nav>
+<div id="banner"></div>
+
 <main>
-<section class="panel">
-<h2>1. Import your card PDF</h2>
-<div class="field"><label for="pdfFile">Choose original staff ID PDF</label><input id="pdfFile" type="file" accept="application/pdf"></div>
-<p class="help">This setup is matched to the PDF layout you supplied: each source page contains four staff pairs, with the FRONT on the left and the BACK on the right.</p>
-<div class="field"><label for="cardSize">Printed card size</label><select id="cardSize"><option value="standard">Standard ID card — 85.6 × 53.98 mm</option><option value="source">Use source crop ratio, fit to standard width</option></select></div>
-<div class="field"><label for="verticalGap">Vertical gap between card rows (mm)</label><input id="verticalGap" type="number" min="0" max="15" step="0.5" value="4"><p class="help">Adjust the space between the upper and lower cards. The same spacing is applied to front and back sheets.</p></div>
-<div class="field"><label for="centerGap">Centre gap between left and right cards (mm)</label><input id="centerGap" type="number" min="0" max="15" step="0.5" value="4"><p class="help">Adjust the horizontal space between the two card columns. Applied equally to front and back sheets.</p></div>
-<div class="field"><label for="duplex">Back-side alignment</label><select id="duplex"><option value="long">Duplex — flip on long edge (mirror columns)</option><option value="short">Duplex — flip on short edge (mirror rows)</option><option value="none">Manual / no mirroring</option></select></div>
-<div class="field"><label><input id="cutLines" type="checkbox" checked> Show card-edge cutting guides</label></div>
-<div class="field"><label><input id="gapLines" type="checkbox" checked> Print centre cutting lines through the gaps</label><p class="help">Adds one vertical guide through the centre gap and horizontal guides through the gaps between card rows.</p></div>
-<div class="field"><label for="lineWeight">Centre cutting line thickness</label><select id="lineWeight"><option value="thin">Thin line</option><option value="thick">Thick line</option></select></div>
-<button class="btn primary" id="buildBtn" disabled>Prepare A4 front &amp; back sheets</button>
-<button class="btn secondary" id="printBtn" disabled onclick="window.print()">Print prepared cards</button>
-<div class="status" id="status">Waiting for PDF upload.</div>
-<p class="note"><b>Printing tip:</b> Choose A4, Portrait, Scale 100% / Actual size, and print on both sides using the selected flip edge. Turn off browser headers and footers. Test one sheet on ordinary paper first.</p>
-</section>
-<section class="preview">
-<div class="preview-top"><h2>2. A4 sheet preview</h2><span class="count" id="count">0 cards loaded</span></div>
-<p class="help">Each A4 sheet contains 8 FRONT cards. Its matching BACK sheet follows immediately, so duplex printing keeps each employee's two sides together.</p>
-<div class="sheet-grid" id="previewGrid">
-<div class="sheet"><h3>FRONT — A4</h3><div class="paper"><div class="empty">Upload PDF to preview</div></div></div>
-<div class="sheet"><h3>BACK — A4</h3><div class="paper"><div class="empty">Matching backs appear here</div></div></div>
-</div>
-</section>
+  <section id="t-overview" class="on">
+    <div class="cards" id="cards"></div>
+    <div class="box">
+      <div class="row">
+        <button class="b g" id="syncAll">Sync ALL classes to the website</button>
+        <button class="b l" id="goCheck">Check data first</button>
+        <span class="muted" id="lastSync"></span>
+      </div>
+      <table><thead><tr><th>Class sheet</th><th>Students</th><th>Published</th><th>Status</th><th></th></tr></thead><tbody id="classRows"></tbody></table>
+    </div>
+  </section>
+
+  <section id="t-check">
+    <div class="box">
+      <div class="row"><button class="b g" id="runCheck">Run data check</button><span class="muted">Looks for missing marks, wrong totals, wrong grades, missing teacher details and more. Nothing is changed.</span></div>
+      <div id="checkSummary"></div>
+      <div class="row" id="checkFilter" style="display:none">
+        <select id="fLevel"><option value="">All problems</option><option value="error">Errors only</option><option value="warn">Warnings only</option><option value="info">Notes only</option></select>
+        <select id="fSheet"></select>
+      </div>
+      <table id="checkTable" style="display:none"><thead><tr><th>Level</th><th>Class</th><th>Row</th><th>Student</th><th>Problem</th></tr></thead><tbody id="checkRows"></tbody></table>
+    </div>
+  </section>
+
+  <section id="t-students">
+    <div class="box">
+      <div class="row">
+        <input id="q" placeholder="Search name or Student ID" style="flex:1;min-width:200px">
+        <select id="qSheet"></select>
+      </div>
+      <div class="muted" id="qCount"></div>
+      <table><thead><tr><th>ID</th><th>Name</th><th>Class</th><th>Grade</th><th>Position</th><th>Web</th></tr></thead><tbody id="stuRows"></tbody></table>
+    </div>
+  </section>
+
+  <section id="t-codes">
+    <div class="box">
+      <div class="row">
+        <select id="cSheet"></select>
+        <button class="b g" id="printSlips">Print slips</button>
+        <button class="b l" id="copyCodes">Copy list</button>
+        <button class="b l" id="exportCodes">Update ACCESS CODES sheet</button>
+      </div>
+      <table><thead><tr><th>ID</th><th>Name</th><th>Access code</th><th></th></tr></thead><tbody id="codeRows"></tbody></table>
+    </div>
+  </section>
+
+  <section id="t-photos">
+    <div class="box">
+      <h2>Student photos (KG 1 up to STD 2)</h2>
+      <ol class="muted" style="margin:0 0 12px 18px;padding:0;line-height:1.6">
+        <li>In Google Drive make one folder and upload all the photos. Name each photo with the Student ID, for example <b>KG1E-001-2026.jpg</b> (use - or _ instead of /).</li>
+        <li>Paste the folder link below and press <b>Match photos</b>. The links are written in a PHOTO column in each class sheet.</li>
+        <li>Press <b>Sync photo classes</b> to put the photos on the website.</li>
+      </ol>
+      <div class="row">
+        <input id="photoFolder" placeholder="Paste the link of the photos folder" style="flex:1;min-width:240px">
+        <button class="b g" id="photoGo">Match photos</button>
+        <button class="b l" id="photoSync">Sync photo classes</button>
+      </div>
+      <div id="photoResult"></div>
+    </div>
+    <div class="box">
+      <table><thead><tr><th>Class sheet</th><th>Students</th><th>With photo</th><th>Without</th></tr></thead><tbody id="photoRows"></tbody></table>
+      <p class="muted" id="photoMissingNote"></p>
+    </div>
+  </section>
+
+  <section id="t-cleanup">
+    <div class="box">
+      <h2>Results on the website that are no longer in the sheets</h2>
+      <p class="muted">A student removed from the sheet, or a changed Student ID, leaves an old result online. Delete them here.</p>
+      <div id="orphanBox"></div>
+    </div>
+    <div class="box"><h2>Duplicate Student IDs</h2><div id="dupBox"></div></div>
+    <div class="box"><h2>Sheet notes</h2><div id="noteBox"></div></div>
+  </section>
 </main>
-<div id="printArea"></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
+<div id="slips"></div>
+
+<div id="modal"><div id="mbox"></div></div>
+<div id="busy"><span id="busyText">Working...</span></div>
+
 <script>
-pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-const fileInput=document.getElementById('pdfFile'), buildBtn=document.getElementById('buildBtn'), printBtn=document.getElementById('printBtn'), statusBox=document.getElementById('status');
-let sourcePdf=null, cards=[];
-const cropBoxes={
- // Coordinates are normalized to the supplied A4 source PDF page.
- front:{x:47/612,y:21/792,w:(276-47)/612,h:(165-21)/792},
- back:{x:282/612,y:21/792,w:(510-282)/612,h:(165-21)/792}
+var D = null;            // data from the server
+var CHECK = null;        // last check result
+
+function $(id) { return document.getElementById(id); }
+function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+
+function busy(on, text) { $('busy').className = on ? 'on' : ''; $('busyText').textContent = text || 'Working...'; }
+function banner(kind, text) {
+  var b = $('banner'); b.className = kind; b.textContent = text;
+  if (kind === 'ok') setTimeout(function () { if (b.textContent === text) b.className = ''; }, 6000);
+}
+function call(fn, args, okFn, label) {
+  busy(true, label);
+  var r = google.script.run
+    .withSuccessHandler(function (v) { busy(false); okFn && okFn(v); })
+    .withFailureHandler(function (e) { busy(false); banner('error', (e && e.message) ? e.message : String(e)); });
+  r[fn].apply(r, args || []);
+}
+
+/* ---------- tabs ---------- */
+function showTab(t) {
+  [].forEach.call(document.querySelectorAll('#tabs button'), function (b) { b.className = b.getAttribute('data-tab') === t ? 'on' : ''; });
+  [].forEach.call(document.querySelectorAll('section'), function (s) { s.className = s.id === 't-' + t ? 'on' : ''; });
+}
+[].forEach.call(document.querySelectorAll('#tabs button'), function (b) {
+  b.onclick = function () { showTab(b.getAttribute('data-tab')); };
+});
+
+/* ---------- load ---------- */
+function load(force) {
+  call('adminLoad', [!!force], function (d) {
+    D = d;
+    $('who').textContent = 'Signed in as ' + d.email;
+    banner(d.pubError ? 'warn' : '', d.pubError ? 'Could not read the website data: ' + d.pubError : '');
+    if (!d.pubError) $('banner').className = '';
+    fillSheetSelects(); renderOverview(); renderStudents(); renderCodes(); renderPhotos(); renderCleanup();
+  }, force ? 'Reading the sheets again (about 15 seconds)...' : 'Loading...');
+}
+
+function sheets() {
+  var seen = {}, out = [];
+  D.students.forEach(function (s) { if (!seen[s.sheet]) { seen[s.sheet] = 1; out.push(s.sheet); } });
+  return out;
+}
+function fillSheetSelects() {
+  var opts = sheets().map(function (n) { return '<option>' + esc(n) + '</option>'; }).join('');
+  $('qSheet').innerHTML = '<option value="">All classes</option>' + opts;
+  $('cSheet').innerHTML = opts;
+}
+function linkFor(s) { return D.portalUrl + '/#id=' + encodeURIComponent(s.id) + '&code=' + encodeURIComponent(s.code); }
+function when(iso) { if (!iso) return 'never'; var d = new Date(iso); return isNaN(d) ? iso : d.toLocaleString(); }
+
+/* ---------- overview ---------- */
+function renderOverview() {
+  var total = D.students.length, pub = D.students.filter(function (s) { return s.pub; }).length;
+  $('cards').innerHTML =
+    '<div class="card"><b>' + total + '</b><span>Students in sheets</span></div>' +
+    '<div class="card"><b>' + pub + '</b><span>Published online</span></div>' +
+    '<div class="card"><b>' + (total - pub) + '</b><span>Not published</span></div>' +
+    '<div class="card"><b>' + D.orphans.length + '</b><span>Old results online</span></div>';
+  $('lastSync').textContent = 'Last sync: ' + when(D.lastSync) + (D.fromCache ? '  |  Sheet data from ' + when(D.cachedAt) + ' - press Reload to read the sheets again' : '  |  Sheets read just now');
+  var rows = sheets().map(function (n) {
+    var list = D.students.filter(function (s) { return s.sheet === n; });
+    var p = list.filter(function (s) { return s.pub; }).length;
+    var chip = p === list.length ? '<span class="chip ok">All published</span>' : p === 0 ? '<span class="chip no">Not published</span>' : '<span class="chip part">' + (list.length - p) + ' missing</span>';
+    return '<tr><td><b>' + esc(n) + '</b></td><td>' + list.length + '</td><td>' + p + '</td><td>' + chip + '</td><td style="white-space:nowrap">' +
+      '<button class="b g s" data-sync="' + esc(n) + '">Sync</button> <button class="b r s" data-unpub="' + esc(n) + '">Unpublish</button></td></tr>';
+  }).join('');
+  $('classRows').innerHTML = rows;
+  [].forEach.call($('classRows').querySelectorAll('[data-sync]'), function (b) { b.onclick = function () { doSync(b.getAttribute('data-sync')); }; });
+  [].forEach.call($('classRows').querySelectorAll('[data-unpub]'), function (b) { b.onclick = function () { unpublishSheet(b.getAttribute('data-unpub')); }; });
+}
+function doSync(scope) {
+  var label = scope === 'ALL' ? 'all classes' : scope === 'LOWER' ? 'the KG1 - STD2 classes' : scope.indexOf('ID:') === 0 ? scope.substring(3) : scope;
+  if (!confirm('Sync ' + label + ' to the website now?')) return;
+  call('adminSync', [scope], function (r) {
+    var msg = 'Synced ' + r.synced + ' result(s).';
+    if (r.duplicates && r.duplicates.length) msg += ' WARNING: duplicate IDs - ' + r.duplicates.join('; ');
+    banner(r.duplicates && r.duplicates.length ? 'warn' : 'ok', msg);
+    load();
+  }, 'Syncing ' + label + '...');
+}
+function unpublishSheet(n) {
+  var ids = D.students.filter(function (s) { return s.sheet === n && s.pub; }).map(function (s) { return s.docId; });
+  if (!ids.length) return banner('warn', 'Nothing is published for ' + n + '.');
+  if (!confirm('Remove ' + ids.length + ' result(s) of ' + n + ' from the website?\nParents will no longer see them until you sync again.')) return;
+  call('adminDelete', [ids], function (r) { banner('ok', 'Removed ' + r.deleted + ' result(s) of ' + n + '.'); load(); }, 'Removing...');
+}
+$('syncAll').onclick = function () { doSync('ALL'); };
+$('goCheck').onclick = function () { showTab('check'); };
+$('reload').onclick = function () { load(true); };
+
+/* ---------- check ---------- */
+$('runCheck').onclick = function () {
+  call('adminCheck', [], function (r) { CHECK = r; renderCheck(); }, 'Checking all marks and details...');
 };
-const rowTops=[21,179,337,494], rowBottoms=[165,322,480,638];
-function boxFor(side,row){
- const x=side==='front'?47:282, right=side==='front'?276:510;
- return {x:x/612,y:rowTops[row]/792,w:(right-x)/612,h:(rowBottoms[row]-rowTops[row])/792};
+function renderCheck() {
+  var r = CHECK;
+  $('checkSummary').innerHTML = '<p><b>' + r.students + '</b> students checked &mdash; <span class="chip error">' + r.errors + ' errors</span> <span class="chip warn">' + r.warnings + ' warnings</span> ' +
+    (r.errors + r.warnings === 0 ? '<span class="chip ok">All good</span>' : '') + '</p>';
+  var seen = {}, o = '<option value="">All classes</option>';
+  r.issues.forEach(function (i) { if (i.sheet && !seen[i.sheet]) { seen[i.sheet] = 1; o += '<option>' + esc(i.sheet) + '</option>'; } });
+  $('fSheet').innerHTML = o;
+  $('checkFilter').style.display = r.issues.length ? '' : 'none';
+  drawCheck();
 }
-fileInput.addEventListener('change',async()=>{
- const f=fileInput.files[0]; if(!f)return;
- if(f.type!=='application/pdf'){statusBox.textContent='Please choose a PDF file.';return;}
- try{
-  statusBox.textContent='Opening PDF…';buildBtn.disabled=true;printBtn.disabled=true;
-  const bytes=await f.arrayBuffer();sourcePdf=await pdfjsLib.getDocument({data:bytes}).promise;
-  statusBox.textContent=`PDF loaded: ${sourcePdf.numPages} page(s). Click Prepare A4 front & back sheets.`;
-  buildBtn.disabled=false;
- }catch(e){statusBox.textContent='Could not open this PDF. Please check that it is a valid, unprotected PDF.';console.error(e);}
-});
-async function renderCrop(page,box){
- const viewport=page.getViewport({scale:2.4});
- const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
- canvas.width=Math.ceil(viewport.width);canvas.height=Math.ceil(viewport.height);
- await page.render({canvasContext:ctx,viewport}).promise;
- const sx=Math.round(box.x*canvas.width),sy=Math.round(box.y*canvas.height);
- const sw=Math.round(box.w*canvas.width),sh=Math.round(box.h*canvas.height);
- const out=document.createElement('canvas');out.width=sw*2;out.height=sh*2;
- out.getContext('2d').drawImage(canvas,sx,sy,sw,sh,0,0,out.width,out.height);
- return out.toDataURL('image/jpeg',.96);
+function drawCheck() {
+  if (!CHECK) return;
+  var lv = $('fLevel').value, sh = $('fSheet').value;
+  var rows = CHECK.issues.filter(function (i) { return (!lv || i.level === lv) && (!sh || i.sheet === sh); });
+  $('checkTable').style.display = rows.length ? '' : 'none';
+  $('checkRows').innerHTML = rows.slice(0, 400).map(function (i) {
+    return '<tr><td><span class="chip ' + i.level + '">' + i.level + '</span></td><td>' + esc(i.sheet) + '</td><td>' + esc(i.row) + '</td><td>' + esc(i.id) + '<br><span class="muted">' + esc(i.name) + '</span></td><td>' + esc(i.msg) + '</td></tr>';
+  }).join('') + (rows.length > 400 ? '<tr><td colspan="5" class="muted">Showing the first 400 of ' + rows.length + '. Use the filters.</td></tr>' : '');
 }
-buildBtn.addEventListener('click',async()=>{
- if(!sourcePdf)return;
- try{
-  buildBtn.disabled=true;printBtn.disabled=true;cards=[];statusBox.textContent='Extracting staff cards from the PDF…';
-  for(let p=1;p<=sourcePdf.numPages;p++){
-   const page=await sourcePdf.getPage(p);
-   for(let r=0;r<4;r++){
-    const front=await renderCrop(page,boxFor('front',r));
-    const back=await renderCrop(page,boxFor('back',r));
-    cards.push({front,back});
-   }
+$('fLevel').onchange = drawCheck; $('fSheet').onchange = drawCheck;
+
+/* ---------- students ---------- */
+function renderStudents() {
+  var q = $('q').value.trim().toLowerCase(), sh = $('qSheet').value;
+  var list = D.students.filter(function (s) {
+    return (!sh || s.sheet === sh) && (!q || s.name.toLowerCase().indexOf(q) !== -1 || s.id.toLowerCase().indexOf(q) !== -1);
+  });
+  $('qCount').textContent = list.length + ' student(s)' + (list.length > 120 ? ' - showing the first 120, type to narrow' : '');
+  $('stuRows').innerHTML = list.slice(0, 120).map(function (s) {
+    return '<tr class="click" data-id="' + esc(s.id) + '" data-sheet="' + esc(s.sheet) + '"><td>' + esc(s.id) + '</td><td>' + esc(s.name) + '</td><td>' + esc(s.sheet) + '</td><td>' + esc(s.grade) + '</td><td>' + esc(s.pos) + '</td><td>' +
+      (s.pub ? '<span class="chip ok">Online</span>' : '<span class="chip no">No</span>') + '</td></tr>';
+  }).join('');
+  [].forEach.call($('stuRows').querySelectorAll('tr'), function (tr) {
+    tr.onclick = function () { openStudent(tr.getAttribute('data-sheet'), tr.getAttribute('data-id')); };
+  });
+}
+$('q').oninput = renderStudents; $('qSheet').onchange = renderStudents;
+
+function find(id) { return D.students.filter(function (s) { return s.id === id; })[0]; }
+function message(s) {
+  return 'THE PALM ACADEMY - Student results\nStudent: ' + s.name + '\nStudent ID: ' + s.id + '\nAccess Code: ' + s.code + '\nView results: ' + linkFor(s);
+}
+function copy(text, done) {
+  var t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select();
+  try { document.execCommand('copy'); banner('ok', done || 'Copied.'); } catch (e) { banner('error', 'Copy failed.'); }
+  document.body.removeChild(t);
+}
+function openStudent(sheet, id) {
+  call('adminPreview', [sheet, id], function (p) {
+    var s = find(id);
+    var subj = (p.subjects || []).map(function (x) { return '<tr><td>' + esc(x.name) + '</td><td>' + esc(x.mark) + '</td><td>' + esc(x.grade) + '</td></tr>'; }).join('');
+    $('mbox').innerHTML =
+      '<h2>' + esc(p.name) + '</h2>' +
+      '<div class="kv"><div>Student ID</div><div>' + esc(p.id) + '</div><div>Class</div><div>' + esc(p.sheet) + ' (row ' + p.row + ')</div>' +
+      '<div>Access code</div><div><b>' + esc(p.code) + '</b></div><div>Position</div><div>' + esc(p.position) + '</div>' +
+      '<div>Total / Average</div><div>' + esc(p.total) + ' / ' + esc(p.average) + ' &mdash; Grade <b>' + esc(p.grade) + '</b></div>' +
+      (p.showPD ? '<div>Points / Division</div><div>' + esc(p.points) + ' / ' + esc(p.division) + '</div>' : '') +
+      '<div>Teacher</div><div>' + esc(p.teacherName) + ' ' + esc(p.teacherPhone) + '</div>' +
+      '<div>Signatures</div><div>Teacher: ' + (p.teacherSig ? 'yes' : 'no') + ' &middot; Headteacher: ' + (p.headSig ? 'yes' : 'typed name') + ' &middot; Photo: ' + (p.photo ? 'yes' : 'no') + '</div>' +
+      '<div>Teacher comment</div><div>' + esc(p.teacherComment) + '</div><div>Head comment</div><div>' + esc(p.headComment) + '</div></div>' +
+      '<table><thead><tr><th>Subject</th><th>Marks</th><th>Grade</th></tr></thead><tbody>' + subj + '</tbody></table>' +
+      '<div class="row" style="margin-top:12px">' +
+      '<button class="b g" id="mSync">Sync this student</button>' +
+      '<button class="b r" id="mDel"' + (s && s.pub ? '' : ' disabled') + '>Unpublish</button>' +
+      '<button class="b l" id="mCopy">Copy message for parent</button>' +
+      '<a class="b l" style="text-decoration:none;display:inline-block" target="_blank" href="' + esc(linkFor(s)) + '">Open on website</a>' +
+      '<button class="b l" id="mClose">Close</button></div>';
+    $('modal').className = 'on';
+    $('mClose').onclick = function () { $('modal').className = ''; };
+    $('mSync').onclick = function () { $('modal').className = ''; doSync('ID:' + p.id); };
+    $('mDel').onclick = function () {
+      if (!confirm('Remove ' + p.name + ' from the website?')) return;
+      $('modal').className = '';
+      call('adminDelete', [[p.docId]], function () { banner('ok', 'Removed ' + p.name + '.'); load(); });
+    };
+    $('mCopy').onclick = function () { copy(message(s), 'Message copied. Paste it in WhatsApp.'); };
+  }, 'Loading student...');
+}
+$('modal').onclick = function (e) { if (e.target === $('modal')) $('modal').className = ''; };
+
+/* ---------- access codes ---------- */
+function codeList() { var sh = $('cSheet').value; return D.students.filter(function (s) { return s.sheet === sh; }); }
+function renderCodes() {
+  if (!D) return;
+  $('codeRows').innerHTML = codeList().map(function (s) {
+    return '<tr><td>' + esc(s.id) + '</td><td>' + esc(s.name) + '</td><td><b>' + esc(s.code) + '</b></td><td><button class="b l s" data-m="' + esc(s.id) + '">Copy message</button></td></tr>';
+  }).join('');
+  [].forEach.call($('codeRows').querySelectorAll('[data-m]'), function (b) {
+    b.onclick = function () { copy(message(find(b.getAttribute('data-m'))), 'Message copied. Paste it in WhatsApp.'); };
+  });
+}
+$('cSheet').onchange = renderCodes;
+$('copyCodes').onclick = function () {
+  copy(codeList().map(function (s) { return s.id + '\t' + s.name + '\t' + s.code; }).join('\n'), 'List copied.');
+};
+$('printSlips').onclick = function () {
+  var list = codeList();
+  $('slips').innerHTML = list.map(function (s) {
+    return '<div class="slip"><h4>THE PALM ACADEMY &mdash; Results</h4><b>' + esc(s.name) + '</b><br>Class: ' + esc(s.sheet) + '<br>Student ID: <b>' + esc(s.id) + '</b><br>Access Code: <b>' + esc(s.code) + '</b><br><span style="font-size:11px">' + esc(D.portalUrl.replace(/^https?:\/\//, '')) + '</span></div>';
+  }).join('');
+  setTimeout(function () { window.print(); }, 200);
+};
+$('exportCodes').onclick = function () {
+  call('adminExportCodes', [], function () { banner('ok', 'The ACCESS CODES sheet was updated.'); }, 'Updating the ACCESS CODES sheet...');
+};
+
+/* ---------- photos ---------- */
+function isLowerId(id) { return /^(KG\s*\d|STD\s*0?[12](?!\d))/.test(String(id || '').toUpperCase()); }
+function renderPhotos() {
+  if (!D) return;
+  if (!$('photoFolder').value) $('photoFolder').value = D.photoFolder || '';
+  var low = D.students.filter(function (s) { return isLowerId(s.id); });
+  var by = {}, order = [];
+  low.forEach(function (s) { if (!by[s.sheet]) { by[s.sheet] = { n: 0, p: 0 }; order.push(s.sheet); } by[s.sheet].n++; if (s.ph) by[s.sheet].p++; });
+  $('photoRows').innerHTML = order.map(function (n) {
+    var x = by[n];
+    return '<tr><td><b>' + esc(n) + '</b></td><td>' + x.n + '</td><td>' + x.p + '</td><td>' + (x.n - x.p ? '<span class="chip part">' + (x.n - x.p) + '</span>' : '<span class="chip ok">0</span>') + '</td></tr>';
+  }).join('') || '<tr><td colspan="4" class="muted">No KG or STD 1 / STD 2 sheets found.</td></tr>';
+}
+$('photoGo').onclick = function () {
+  var f = $('photoFolder').value.trim();
+  if (!f) return banner('warn', 'Paste the link of your photos folder first.');
+  call('adminPhotoMatch', [f], function (r) {
+    var html = '<p><b>' + r.files + '</b> photo(s) in the folder &mdash; <span class="chip ok">' + r.matched + ' new link(s) written</span> <span class="chip info">' + r.same + ' already set</span> <span class="chip ' + (r.missing.length ? 'part' : 'ok') + '">' + r.missing.length + ' students without a photo</span></p>';
+    if (r.note) html += '<p class="chip warn">' + esc(r.note) + '</p>';
+    if (r.missing.length) html += '<p class="muted"><b>No photo for:</b> ' + r.missing.map(esc).join(', ') + '</p>';
+    if (r.unused.length) html += '<p class="muted"><b>Photos whose name matches no student:</b> ' + r.unused.map(esc).join(', ') + '</p>';
+    html += '<p class="muted">Now press <b>Sync photo classes</b> to publish the photos.</p>';
+    $('photoResult').innerHTML = html;
+    banner('ok', r.matched + ' photo link(s) written to the sheets.');
+    load(false);
+  }, 'Matching photos (this can take a minute)...');
+};
+$('photoSync').onclick = function () { doSync('LOWER'); };
+
+/* ---------- clean-up ---------- */
+function renderCleanup() {
+  $('orphanBox').innerHTML = D.orphans.length
+    ? '<table><thead><tr><th>Student ID</th><th>Class</th></tr></thead><tbody>' + D.orphans.map(function (o) { return '<tr><td>' + esc(o.studentId || o.docId) + '</td><td>' + esc(o.className) + '</td></tr>'; }).join('') +
+      '</tbody></table><p><button class="b r" id="delOrph">Delete all ' + D.orphans.length + ' old result(s)</button></p>'
+    : '<span class="chip ok">Nothing to clean</span>';
+  if ($('delOrph')) $('delOrph').onclick = function () {
+    if (!confirm('Delete ' + D.orphans.length + ' old result(s) from the website?')) return;
+    call('adminDelete', [D.orphans.map(function (o) { return o.docId; })], function (r) { banner('ok', 'Deleted ' + r.deleted + ' old result(s).'); load(); });
+  };
+  $('dupBox').innerHTML = D.duplicates.length ? D.duplicates.map(function (d) { return '<div class="chip error" style="margin:2px">' + esc(d) + '</div>'; }).join('<br>') : '<span class="chip ok">No duplicates</span>';
+  $('noteBox').innerHTML = D.notes.length ? D.notes.map(function (n) { return '<p><b>' + esc(n.sheet) + '</b>: ' + esc(n.msg) + '</p>'; }).join('') : '<span class="chip ok">No notes</span>';
+}
+
+load();
+</script>
+<style>
+  .pgrid div{display:inline-block;width:105px;margin:4px;font-size:11px;text-align:center;cursor:pointer;word-break:break-all;vertical-align:top}
+  .pgrid img{width:95px;height:105px;object-fit:cover}
+  </style>
+  <script>
+/* Student photos for ALL classes. Needs Photos.gs and Admin.gs. */
+(function () {
+  var box = $('photoRows').closest('.box');
+  box.innerHTML = '<div class="row"><b>Class</b><select id="pClass"></select><span class="muted" id="pCount"></span></div>' +
+    '<table><thead><tr><th>Student</th><th>Photo</th><th>Attach picture</th></tr></thead><tbody id="pList"></tbody></table>' +
+    '<input type="file" id="pFile" accept="image/*" hidden>';
+  var top = $('photoGo').closest('.box');
+  top.querySelector('h2').textContent = 'Student photos';
+  top.querySelector('ol').innerHTML = '<li>Choose a class below and attach a picture to each student.</li>' +
+    '<li>Paste your Drive folder link here to use From Drive.</li><li>When finished, press Sync this class.</li>';
+  $('photoGo').textContent = 'Match by file names';
+  $('photoSync').textContent = 'Sync this class';
+  $('photoSync').onclick = function () { if ($('pClass').value) doSync($('pClass').value); };
+  $('pClass').onchange = drawStudents;
+})();
+
+function renderPhotos() {
+  if (!D) return;
+  if (!$('photoFolder').value) $('photoFolder').value = D.photoFolder || '';
+  var keep = $('pClass').value, names = sheets();
+  $('pClass').innerHTML = names.map(function (n) { return '<option>' + esc(n) + '</option>'; }).join('');
+  if (names.indexOf(keep) !== -1) $('pClass').value = keep;
+  drawStudents();
+}
+
+function drawStudents() {
+  var c = $('pClass').value;
+  var list = D.students.filter(function (s) { return s.sheet === c; });
+  $('pCount').textContent = list.filter(function (s) { return s.ph; }).length + ' of ' + list.length + ' have a photo';
+  $('pList').innerHTML = '';
+  list.forEach(function (s) {
+    var tr = document.createElement('tr');
+    tr.innerHTML = '<td><b>' + esc(s.name) + '</b><br><span class="muted">' + esc(s.id) + '</span></td><td>' +
+      (s.pu ? '<img referrerpolicy="no-referrer" width="44" height="54" style="object-fit:cover" src="' + esc(s.pu) + '">' : 'none') +
+      '</td><td><button class="b g s">Upload photo</button> <button class="b l s">From Drive</button>' +
+      (s.ph ? ' <button class="b r s">Remove</button>' : '') + '</td>';
+    var b = tr.querySelectorAll('button');
+    b[0].onclick = function () { chooseFile(s); };
+    b[1].onclick = function () { openDrive(s); };
+    if (b[2]) b[2].onclick = function () {
+      if (confirm('Remove the photo of ' + s.name + '?')) savePhoto('adminPhotoRemove', [s.sheet, s.id, s.row]);
+    };
+    $('pList').appendChild(tr);
+  });
+}
+
+function savePhoto(fn, args) {
+  call(fn, args, function () { load(false); }, 'Saving photo...');
+}
+
+function chooseFile(s) {
+  var input = $('pFile');
+  input.value = '';
+  input.onchange = function () {
+    var file = input.files[0];
+    if (!file) return;
+    var url = URL.createObjectURL(file), img = new Image();
+    img.onerror = function () { banner('error', 'Please use a JPG or PNG photo.'); };
+    img.onload = function () {
+      var k = Math.min(1, 500 / Math.max(img.width, img.height));
+      var cv = document.createElement('canvas');
+      cv.width = img.width * k; cv.height = img.height * k;
+      var x = cv.getContext('2d');
+      x.fillStyle = '#fff'; x.fillRect(0, 0, cv.width, cv.height);
+      x.drawImage(img, 0, 0, cv.width, cv.height);
+      URL.revokeObjectURL(url);
+      savePhoto('photosUpload', [s.sheet, s.id, s.row, cv.toDataURL('image/jpeg', 0.85).split(',')[1]]);
+    };
+    img.src = url;
+  };
+  input.click();
+}
+
+function openDrive(s) {
+  var folder = $('photoFolder').value.trim();
+  if (!folder) return banner('warn', 'Paste your Google Drive folder link first.');
+  call('adminPhotoBrowse', [folder, s.sheet], function (r) {
+    $('mbox').innerHTML = '<h2>Picture of ' + esc(s.name) + '</h2><p class="muted">' + esc(r.folder) + ' (' + r.files.length +
+      ' pictures)</p><button class="b l" id="pClose">Close</button><div class="pgrid"></div>';
+    var grid = $('mbox').querySelector('.pgrid');
+    r.files.forEach(function (f) {
+      var d = document.createElement('div');
+      d.innerHTML = '<img loading="lazy" referrerpolicy="no-referrer" src="https://drive.google.com/thumbnail?id=' +
+        esc(f.id) + '&sz=w160"><br>' + esc(f.name);
+      d.onclick = function () {
+        $('modal').className = '';
+        savePhoto('photosUseDrive', [s.sheet, s.id, s.row, f.id]);
+      };
+      grid.appendChild(d);
+    });
+    $('pClose').onclick = function () { $('modal').className = ''; };
+    $('modal').className = 'on';
+  }, 'Opening your Drive folder...');
+}
+</script>
+<script>
+/* Picture box at the end of each student's row */
+var drawStudentsBefore = drawStudents;
+drawStudents = function () {
+  drawStudentsBefore();
+  var c = $('pClass').value;
+  var head = $('pList').parentNode.querySelector('thead tr');
+  head.innerHTML = '<th>Student</th><th>Attach picture</th><th>Picture</th>';
+  var boxes = {};
+  [].forEach.call($('pList').rows, function (tr) {
+    var cell = tr.cells[1];
+    tr.appendChild(cell);
+    cell.innerHTML = '<div style="width:90px;height:110px;border:2px solid #c7d0da;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:12px;color:#64748b;overflow:hidden">Loading...</div>';
+    boxes[tr.cells[0].querySelector('.muted').textContent] = cell.firstChild;
+  });
+  function fill(pictures, problem) {
+    Object.keys(boxes).forEach(function (id) {
+      var src = pictures[id];
+      if (src && src !== 'error') {
+        boxes[id].innerHTML = '<img style="width:100%;height:100%;object-fit:cover">';
+        boxes[id].firstChild.src = src;
+      } else {
+        boxes[id].textContent = problem || (src ? 'Cannot open' : 'No picture');
+      }
+    });
   }
-  createSheets();printBtn.disabled=false;
-  statusBox.textContent=`Ready: ${cards.length} staff card pairs extracted. A4 sheets are arranged with 8 fronts and 8 matching backs per sheet.`;
-  document.getElementById('count').textContent=`${cards.length} staff pairs loaded`;
- }catch(e){statusBox.textContent='An error occurred while preparing the cards. Please try the PDF again.';console.error(e);}
- finally{buildBtn.disabled=false;}
-});
-function getGap(id){
- const field=document.getElementById(id);
- let value=Number(field.value);
- if(!Number.isFinite(value)) value=4;
- value=Math.min(15,Math.max(0,value));
- field.value=value;
- return value;
-}
-function getVerticalGap(){return getGap('verticalGap');}
-function getCenterGap(){return getGap('centerGap');}
-['verticalGap','centerGap','gapLines','lineWeight','cutLines','duplex'].forEach(id=>document.getElementById(id).addEventListener('input',()=>{if(cards.length)createSheets();}));
-function createSheets(){
- const printArea=document.getElementById('printArea');printArea.innerHTML='';
- const grid=document.getElementById('previewGrid');grid.innerHTML='';
- const sheetCount=Math.ceil(cards.length/8);
- for(let s=0;s<sheetCount;s++){
-  const start=s*8,group=cards.slice(start,start+8);
-  const frontSheet=makePrintSheet(group,'front'),backSheet=makePrintSheet(group,'back');
-  printArea.append(frontSheet,backSheet);
-  if(s===0){
-   grid.append(makePreview(group,'front','FRONT — A4 SHEET 1'),makePreview(group,'back','BACK — A4 SHEET 1'));
+  google.script.run
+    .withSuccessHandler(function (p) { if (c === $('pClass').value) fill(p); })
+    .withFailureHandler(function (e) { fill({}, 'Error'); banner('error', e.message || String(e)); })
+    .photosPictures(c);
+};
+$('pClass').onchange = drawStudents;
+</script>
+<script>
+$('photoGo').textContent = 'Attach all class folders';
+$('photoGo').onclick = function () {
+  var link = $('photoFolder').value.trim();
+  if (!link) return banner('warn', 'Paste the link of your main photos folder first.');
+  call('photosMatchFolders', [link], function (r) {
+    $('photoResult').innerHTML = '<p><b>' + r.done + '</b> picture(s) attached in ' + r.classes + ' class(es).</p>' +
+      (r.unmatched.length ? '<p class="muted">Not matched: ' + r.unmatched.map(esc).join(', ') + '</p>' : '');
+    load(true);
+  }, 'Attaching pictures...');
+};
+</script>
+<script>
+/* Attach a whole folder from the computer. Needs photosUpload in Photos.gs */
+(function () {
+  var button = document.createElement('button');
+  button.className = 'b g';
+  button.textContent = 'Attach folder from computer';
+  var input = document.createElement('input');
+  input.type = 'file';
+  input.multiple = true;
+  input.webkitdirectory = true;
+  input.hidden = true;
+  button.onclick = function () { input.value = ''; input.click(); };
+  var row = $('photoGo').parentNode;
+  row.appendChild(button);
+  row.appendChild(input);
+
+  function key(t) { return String(t || '').toUpperCase().replace(/[^A-Z0-9]+/g, ''); }
+
+  input.onchange = function () {
+    var jobs = [], unmatched = [], used = {};
+    [].forEach.call(input.files, function (file) {
+      if (!/\.(jpe?g|png)$/i.test(file.name)) return;
+      var parts = file.webkitRelativePath.split('/');
+      var folder = key(parts[parts.length - 2]);
+      var name = key(file.name.replace(/\.[^.]+$/, ''));
+      var list = D.students.filter(function (s) { return key(s.sheet) === folder; });
+      var found = list.filter(function (s) { return key(s.id) === name; });
+      if (!found.length) found = list.filter(function (s) { return key(s.name) === name; });
+      if (found.length === 1 && !used[found[0].id]) {
+        used[found[0].id] = 1;
+        jobs.push({ s: found[0], file: file });
+      } else {
+        unmatched.push(parts.slice(-2).join(' / '));
+      }
+    });
+    var note = unmatched.length ? '<p class="muted">Not attached: ' + unmatched.map(esc).join(', ') + '</p>' : '';
+    $('photoResult').innerHTML = note;
+    if (!jobs.length) return banner('warn', 'No picture matched. Check the folder names and picture names.');
+    if (!confirm('Attach ' + jobs.length + ' picture(s)?')) return;
+
+    var i = 0, ok = 0, failed = [];
+    function next() {
+      if (i >= jobs.length) {
+        busy(false);
+        $('photoResult').innerHTML = '<p><b>' + ok + '</b> picture(s) attached.</p>' + note +
+          (failed.length ? '<p class="muted">Failed: ' + failed.map(esc).join(', ') + '</p>' : '');
+        load(true);
+        return;
+      }
+      var job = jobs[i++];
+      busy(true, 'Attaching ' + i + ' of ' + jobs.length + '...');
+      function fail(e) { failed.push(job.s.name + ' (' + ((e && e.message) || 'cannot open') + ')'); next(); }
+      var url = URL.createObjectURL(job.file), img = new Image();
+      img.onerror = function () { URL.revokeObjectURL(url); fail(); };
+      img.onload = function () {
+        var k = Math.min(1, 500 / Math.max(img.width, img.height));
+        var cv = document.createElement('canvas');
+        cv.width = img.width * k; cv.height = img.height * k;
+        var x = cv.getContext('2d');
+        x.fillStyle = '#fff'; x.fillRect(0, 0, cv.width, cv.height);
+        x.drawImage(img, 0, 0, cv.width, cv.height);
+        URL.revokeObjectURL(url);
+        google.script.run
+          .withSuccessHandler(function () { ok++; next(); })
+          .withFailureHandler(fail)
+          .photosUpload(job.s.sheet, job.s.id, job.s.row, cv.toDataURL('image/jpeg', 0.85).split(',')[1]);
+      };
+      img.src = url;
+    }
+    next();
+  };
+})();
+</script>
+<script>
+/* Photos tab: show only KG 1 up to STD 3 */
+var renderPhotosBefore = renderPhotos;
+renderPhotos = function () {
+  if (!D) return;
+  var all = D.students;
+  D.students = all.filter(function (s) { return /^\s*(KG\s*\d|STD\s*0?[1-3](?!\d))/i.test(s.id); });
+  try { renderPhotosBefore(); } finally { D.students = all; }
+};
+</script>
+<script>
+(function () {
+  var button = document.createElement('button');
+  button.className = 'b l';
+  button.textContent = 'Headteacher signature';
+  $('reload').parentNode.insertBefore(button, $('reload'));
+
+  button.onclick = function () {
+    call('getHeadSignature', [], function (now) {
+      var text = prompt('Type the Headteacher initials, for example R.R.M', now);
+      if (text === null) return;
+      if (!text.trim()) return banner('warn', 'Type the initials first.');
+      call('setHeadSignature', [text], function (saved) {
+        call('adminSync', ['ALL'], function (r) {
+          banner('ok', saved + ' was added to ' + r.synced + ' result(s).');
+          load();
+        }, 'Adding ' + saved + ' to all results...');
+      }, 'Saving...');
+    });
+  };
+})();
+</script>
+<script>
+(function () {
+  var button = document.createElement('button');
+  button.className = 'b l';
+  button.textContent = 'Term & Year';
+  $('reload').parentNode.insertBefore(button, $('reload'));
+
+  function options(list, chosen) {
+    return list.map(function (x) {
+      return '<option' + (String(x) === String(chosen) ? ' selected' : '') + '>' + x + '</option>';
+    }).join('');
   }
- }
- if(sheetCount>1){
-  const note=document.createElement('p');note.className='note';note.textContent=`${sheetCount} front sheet(s) and ${sheetCount} matching back sheet(s) prepared. Print sequence alternates FRONT then BACK for each A4 sheet.`;grid.after(note);
- }
-}
-function orderedIndices(side){
- const mode=document.getElementById('duplex').value;
- return Array.from({length:8},(_,i)=>{
-  let row=Math.floor(i/2),col=i%2;
-  if(side==='back'&&mode==='long')col=1-col;
-  if(side==='back'&&mode==='short')row=3-row;
-  return row*2+col;
- });
-}
-function addGapGuides(container,preview=false){
- if(!document.getElementById('gapLines').checked)return;
- const vg=getVerticalGap(),cg=getCenterGap(),weight=document.getElementById('lineWeight').value;
- const cardW=preview?85.6/210*100:85.6, cardH=preview?53.98/297*100:53.98;
- const sheetW=preview?100:210, sheetH=preview?100:297;
- const outerPad=preview?7:0;
- const usableW=preview?86:177.2+cg, usableH=preview?86:215.92+3*vg;
- const left=preview?7:(210-usableW)/2, top=preview?7:(297-usableH)/2;
- const unit=preview?'%':'mm';
- const lineWidth=preview?86:177.2+cg, lineHeight=preview?86:215.92+3*vg;
- for(let r=0;r<3;r++){
-  const line=document.createElement('div');line.className=`${preview?'preview-line':'gap-line'} horizontal ${weight}`;
-  line.style.left=`${left}${unit}`;line.style.width=`${lineWidth}${unit}`;
-  line.style.top=`${preview?(top+((53.98+vg/2+r*(53.98+vg))/297)*86):(top+53.98+vg/2+r*(53.98+vg))}${unit}`;
-  line.style.height=preview?(weight==='thick'?'3px':'1px'):(weight==='thick'?'0.55mm':'0.18mm');
-  container.append(line);
- }
- const v=document.createElement('div');v.className=`${preview?'preview-line':'gap-line'} vertical ${weight}`;
- v.style.top=`${top}${unit}`;v.style.height=`${lineHeight}${unit}`;
- v.style.left=`${preview?(left+((85.6+cg/2)/ (177.2+cg))*86):(left+85.6+cg/2)}${unit}`;
- v.style.width=preview?(weight==='thick'?'3px':'1px'):(weight==='thick'?'0.55mm':'0.18mm');
- container.append(v);
-}
-function makePrintSheet(group,side){
- const sheet=document.createElement('div');sheet.className='print-sheet';
- sheet.style.rowGap=`${getVerticalGap()}mm`;
- sheet.style.columnGap=`${getCenterGap()}mm`;
- orderedIndices(side).forEach(idx=>{
-  const slot=document.createElement('div');slot.className='print-slot';
-  const card=group[idx];
-  if(card){const img=document.createElement('img');img.src=card[side];slot.append(img);}
-  if(document.getElementById('cutLines').checked){const cut=document.createElement('div');cut.className='cut';slot.append(cut);}
-  sheet.append(slot);
- });
- addGapGuides(sheet,false);
- return sheet;
-}
-function makePreview(group,side,title){
- const wrap=document.createElement('div');wrap.className='sheet';
- const h=document.createElement('h3');h.textContent=title;wrap.append(h);
- const paper=document.createElement('div');paper.className='paper';
- paper.style.rowGap=`${(getVerticalGap()/297)*100}%`;
- paper.style.columnGap=`${(getCenterGap()/210)*100}%`;
- orderedIndices(side).forEach(idx=>{
-  const slot=document.createElement('div');slot.className='slot';
-  const card=group[idx];
-  if(card){const img=document.createElement('img');img.src=card[side];slot.append(img);}
-  paper.append(slot);
- });
- addGapGuides(paper,true);
- wrap.append(paper);return wrap;
-}
+
+  button.onclick = function () {
+    call('getTerm', [], function (now) {
+      var years = [];
+      for (var y = 2026; y <= 2040; y++) years.push(y);
+      $('mbox').innerHTML = '<h2>Term and year</h2><div class="row">' +
+        '<select id="tName">' + options(['FIRST TERM', 'SECOND TERM', 'MID TERM'], now.term) + '</select>' +
+        '<select id="tYear">' + options(years, now.year) + '</select></div>' +
+        '<div class="row"><button class="b g" id="tSave">Save and add to all results</button>' +
+        '<button class="b l" id="tClose">Cancel</button></div>';
+      $('modal').className = 'on';
+      $('tClose').onclick = function () { $('modal').className = ''; };
+      $('tSave').onclick = function () {
+        var term = $('tName').value, year = $('tYear').value;
+        if (!confirm('Publish ALL results as ' + term + ' - ' + year + '?\nThe marks now in the sheets will be used.')) return;
+        $('modal').className = '';
+        call('setTerm', [term, year], function (label) {
+          call('adminSync', ['ALL'], function (r) {
+            banner('ok', label + ' was added to ' + r.synced + ' result(s).');
+            load();
+          }, 'Adding ' + label + ' to all results...');
+        }, 'Saving...');
+      };
+    });
+  };
+})();
+</script>
+<script>
+(function () {
+  var names = { open: 'OPEN', processing: 'PROCESSING', closed: 'CLOSED' };
+  var box = document.createElement('div');
+  box.className = 'box';
+  box.innerHTML = '<h2>Results portal: <span id="pState">...</span></h2><div class="row">' +
+    '<button class="b g" data-state="open">Open Results</button>' +
+    '<button class="b" data-state="processing">Results Processing</button>' +
+    '<button class="b r" data-state="closed">Close Results</button></div>';
+  $('t-overview').insertBefore(box, $('t-overview').firstChild);
+
+  function show(s) {
+    $('pState').textContent = names[s];
+    $('pState').className = 'chip ' + (s === 'open' ? 'ok' : s === 'closed' ? 'no' : 'part');
+  }
+
+  [].forEach.call(box.querySelectorAll('[data-state]'), function (b) {
+    b.onclick = function () {
+      var s = b.getAttribute('data-state');
+      if (!confirm('Set the results portal to ' + names[s] + '?')) return;
+      call('setPortalState', [s], function (saved) {
+        show(saved);
+        banner('ok', 'The results portal is now ' + names[saved] + '.');
+      }, 'Saving...');
+    };
+  });
+
+  google.script.run.withSuccessHandler(show).getPortalState();
+})();
+</script>
+<script>
+/* Print slips with the Blogspot link */
+$('printSlips').onclick = function () {
+  var list = codeList();
+  $('slips').innerHTML = list.map(function (s) {
+    return '<div class="slip"><h4>THE PALM ACADEMY &mdash; Results</h4>' +
+      '<b>' + esc(s.name) + '</b><br>' +
+      'Class: ' + esc(s.sheet) + '<br>' +
+      'Student ID: <b>' + esc(s.id) + '</b><br>' +
+      'Access Code: <b>' + esc(s.code) + '</b><br>' +
+      '<span style="font-size:11px">https://thepalmacademy2035.blogspot.com</span></div>';
+  }).join('');
+  setTimeout(function () { window.print(); }, 200);
+};
 </script>
 </body>
 </html>
