@@ -108,7 +108,7 @@
   <section id="t-students">
     <div class="box">
       <div class="row">
-        <input id="q" placeholder="Search name or Student ID" style="flex:1;min-width:200px">
+       <input id="q" type="search" name="student-search" autocomplete="off" placeholder="Search name or Student ID" style="flex:1;min-width:200px">
         <select id="qSheet"></select>
       </div>
       <div class="muted" id="qCount"></div>
@@ -792,15 +792,14 @@ $('printSlips').onclick = function () {
     '<img src="logo.png" alt="" style="height:100px;max-width:100%">' +
     '<h2 style="margin:12px 0 2px;font-size:20px">The Palm Academy</h2>' +
     '<p class="muted" style="margin:0 0 18px">Results Admin</p>' +
+       '<input type="text" autocomplete="username" value="Admin" readonly tabindex="-1" style="position:absolute;left:-9999px">' +
     '<input type="password" placeholder="Enter password" autocomplete="current-password" style="width:100%;margin-bottom:10px">' +
     '<button class="b g" style="width:100%">Sign in</button>' +
     '<p style="color:#b91c1c;font-size:13px;min-height:18px;margin:10px 0 0"></p></div>';
   document.body.appendChild(box);
-
-  var input = box.querySelector('input');
+  var input = box.querySelector('input[type="password"]');
   var button = box.querySelector('button');
   var note = box.querySelector('p:last-child');
-
   function signIn() {
     if (!input.value || button.disabled) return;
     button.disabled = true;
