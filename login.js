@@ -22,27 +22,9 @@
   }
   window.google = { script: { get run() { return runner(); } } };
 
-  /* palm fronds drawn in code */
-  function frond(x, y, angle, size, color) {
-    var p = '';
-    for (var i = 1; i < 15; i++) {
-      var px = i * 20, py = i * i * 0.45, len = 130 - i * 6;
-      p += '<path d="M' + px + ' ' + py + 'q' + len * 0.3 + ' ' + -len * 0.45 + ' ' + len * 0.8 + ' ' + -len * 0.6 +
-           'q' + -len * 0.3 + ' ' + len * 0.45 + ' ' + -len * 0.8 + ' ' + len * 0.6 +
-           'q' + len * 0.45 + ' ' + len * 0.3 + ' ' + len * 0.6 + ' ' + len * 0.8 +
-           'q' + -len * 0.5 + ' ' + -len * 0.25 + ' ' + -len * 0.6 + ' ' + -len * 0.8 + 'z"/>';
-    }
-    return '<g fill="' + color + '" transform="translate(' + x + ' ' + y + ') rotate(' + angle + ') scale(' + size + ')">' + p +
-           '<path d="M0 0Q150 25 290 95" fill="none" stroke="' + color + '" stroke-width="6"/></g>';
-  }
-  var leaves = '<svg aria-hidden="true" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice">' +
-    frond(-40, 40, 5, 1.7, '#1f6b3a') + frond(-60, 420, -28, 1.9, '#2c7d40') + frond(-30, 800, -55, 2, '#175b31') +
-    frond(1480, 20, 150, 1.7, '#1f6b3a') + frond(1500, 460, 200, 1.8, '#2c7d40') + frond(1470, 820, 232, 2, '#175b31') + '</svg>';
-
   var css = document.createElement('style');
   css.textContent =
-    '#gate{position:fixed;inset:0;z-index:100;overflow:auto;display:flex;padding:20px;background:radial-gradient(circle at 50% 35%,#2f7a4a,#0d3b23 55%,#06200f)}' +
-    '#gate svg{position:fixed;inset:0;width:100%;height:100%;opacity:.75;pointer-events:none}' +
+    '#gate{position:fixed;inset:0;z-index:100;overflow:auto;display:flex;padding:20px;background:#0d3b23 url(login-bg.jpg) center/cover no-repeat}' +
     '#gate .card2{position:relative;margin:auto;width:100%;max-width:390px;background:#fbfdfb;border:1px solid #c9a14a;border-top:7px solid #d4a017;border-radius:18px;padding:28px 28px 20px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.45)}' +
     '#gate .logo{width:170px;max-width:80%}' +
     '#gate h2{font-family:"Playfair Display",Georgia,serif;font-size:31px;color:#8f1d24;margin:10px 0 2px}' +
@@ -59,7 +41,7 @@
 
   var box = document.createElement('div');
   box.id = 'gate';
-  box.innerHTML = leaves +
+  box.innerHTML =
     '<div class="card2">' +
     '<img class="logo" src="logo.png" alt="The Palm Academy logo">' +
     '<h2>The Palm Academy</h2><p>Results Admin Portal</p>' +
