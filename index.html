@@ -747,28 +747,6 @@ $('printSlips').onclick = function () {
   setTimeout(function () { window.print(); }, 200);
 };
 </script>
-  <script>
-(function () {
-  var API = 'https://script.google.com/macros/s/AKfycbyLqOSCw17zoLGcFvSNS8nvv8T3VWBvpmSRhw2XjFI9u9F3_0U8hwqTae1Vdoq6UF_O/exec';
-  var pass = prompt('Admin password') || '';
-  function runner(ok, bad) {
-    return new Proxy({}, { get: function (t, fn) {
-      if (fn === 'withSuccessHandler') return function (f) { return runner(f, bad); };
-      if (fn === 'withFailureHandler') return function (f) { return runner(ok, f); };
-      return function () {
-        var args = [].slice.call(arguments);
-        fetch(API, { method: 'POST', body: JSON.stringify({ pass: pass, fn: fn, args: args }) })
-          .then(function (r) { return r.json(); })
-          .then(function (j) { if (!j.ok) throw new Error(j.error); if (ok) ok(j.value); })
-          .catch(function (e) { if (bad) bad(e); });
-      };
-    }});
-  }
-  window.google = { script: { get run() { return runner(); } } };
-  load();
-  google.script.run.withSuccessHandler(function (s) { $('pState').textContent = s.toUpperCase(); }).getPortalState();
-})();
-</script>
  <script>
 (function () {
   [].forEach.call(document.querySelectorAll('link[rel*="icon"]'), function (old) {
@@ -842,6 +820,14 @@ $('printSlips').onclick = function () {
   input.onkeydown = function (e) { if (e.key === 'Enter') signIn(); };
   input.focus();
 })();
+</script>
+ <script>
+load();
+google.script.run.withSuccessHandler(function (s) {
+  var el = document.getElementById('pState');
+  el.textContent = s.toUpperCase();
+  el.className = 'chip ' + (s === 'open' ? 'ok' : s === 'closed' ? 'no' : 'part');
+}).getPortalState();
 </script>
 </body>
 </html>
