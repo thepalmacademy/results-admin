@@ -761,6 +761,8 @@ $('printSlips').onclick = function () {
     }});
   }
   window.google = { script: { get run() { return runner(); } } };
+  load();
+  google.script.run.withSuccessHandler(function (s) { $('pState').textContent = s.toUpperCase(); }).getPortalState();
 })();
 </script>
 </body>
