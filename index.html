@@ -769,5 +769,17 @@ $('printSlips').onclick = function () {
   google.script.run.withSuccessHandler(function (s) { $('pState').textContent = s.toUpperCase(); }).getPortalState();
 })();
 </script>
+ <script>
+(function () {
+  [].forEach.call(document.querySelectorAll('link[rel*="icon"]'), function (old) {
+    old.parentNode.removeChild(old);
+  });
+  var icon = document.createElement('link');
+  icon.rel = 'icon';
+  icon.type = 'image/png';
+  icon.href = 'logo.png?v=' + Date.now();
+  document.head.appendChild(icon);
+})();
+</script>
 </body>
 </html>
