@@ -759,68 +759,8 @@ $('printSlips').onclick = function () {
   document.head.appendChild(icon);
 })();
 </script>
- <script>
-(function () {
-  var API = 'https://script.google.com/macros/s/AKfycbyLqOSCw17zoLGcFvSNS8nvv8T3VWBvpmSRhw2XjFI9u9F3_0U8hwqTae1Vdoq6UF_O/exec';
-  var pass = '', unlock;
-  var ready = new Promise(function (done) { unlock = done; });
-
-  function send(p, fn, args) {
-    return fetch(API, { method: 'POST', body: JSON.stringify({ pass: p, fn: fn, args: args }) })
-      .then(function (r) { return r.json(); })
-      .then(function (j) { if (!j.ok) throw new Error(j.error); return j.value; });
-  }
-
-  function runner(ok, bad) {
-    return new Proxy({}, { get: function (t, fn) {
-      if (fn === 'withSuccessHandler') return function (f) { return runner(f, bad); };
-      if (fn === 'withFailureHandler') return function (f) { return runner(ok, f); };
-      return function () {
-        var args = [].slice.call(arguments);
-        ready.then(function () { return send(pass, fn, args); })
-          .then(function (v) { if (ok) ok(v); })
-          .catch(function (e) { if (bad) bad(e); });
-      };
-    }});
-  }
-  window.google = { script: { get run() { return runner(); } } };
-
-  var box = document.createElement('div');
-  box.style.cssText = 'position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:16px;background:linear-gradient(135deg,#14532d,#0b2e19)';
-  box.innerHTML =
-    '<div style="background:#fff;width:100%;max-width:360px;border-radius:16px;border-top:5px solid #d4a017;padding:30px 26px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.35)">' +
-    '<img src="logo.png" alt="" style="height:100px;max-width:100%">' +
-    '<h2 style="margin:12px 0 2px;font-size:20px">The Palm Academy</h2>' +
-    '<p class="muted" style="margin:0 0 18px">Results Admin</p>' +
-       '<input type="text" autocomplete="username" value="Admin" readonly tabindex="-1" style="position:absolute;left:-9999px">' +
-    '<input type="password" placeholder="Enter password" autocomplete="current-password" style="width:100%;margin-bottom:10px">' +
-    '<button class="b g" style="width:100%">Sign in</button>' +
-    '<p style="color:#b91c1c;font-size:13px;min-height:18px;margin:10px 0 0"></p></div>';
-  document.body.appendChild(box);
-  var input = box.querySelector('input[type="password"]');
-  var button = box.querySelector('button');
-  var note = box.querySelector('p:last-child');
-  function signIn() {
-    if (!input.value || button.disabled) return;
-    button.disabled = true;
-    button.textContent = 'Checking...';
-    note.textContent = '';
-    send(input.value, 'getTerm', []).then(function () {
-      pass = input.value;
-      box.remove();
-      unlock();
-    }).catch(function (e) {
-      button.disabled = false;
-      button.textContent = 'Sign in';
-      note.textContent = e.message;
-    });
-  }
-  button.onclick = signIn;
-  input.onkeydown = function (e) { if (e.key === 'Enter') signIn(); };
-  input.focus();
-})();
-</script>
- <script>
+<script src="login.js"></script>
+<script>
 load();
 google.script.run.withSuccessHandler(function (s) {
   var el = document.getElementById('pState');
